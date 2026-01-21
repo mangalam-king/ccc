@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CCC Exam Full Practice with Result</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f0f3f7;
+    padding: 20px;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+h1 {
+    text-align: center;
+}
+.question {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.options label {
+    display: block;
+    margin: 7px 0;
+    cursor: pointer;
+}
+button {
+    padding: 10px 25px;
+    margin-top: 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:hover {
+    background: #0056b3;
+}
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }
+.review-box {
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>CCC Exam Full MCQ Practice</h1>
+
+<div id="quiz">
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<div id="resultPage" style="display:none;"></div>
+</div>
+
+<script>
+const questions = [
+
+{q:"CPU stands for?", o:["Central Program Unit","Central Processing Unit","Computer Processing Unit","Control Processing Unit"], a:1},
+{q:"Which is an input device?", o:["Printer","Monitor","Keyboard","Speaker"], a:2},
+{q:"Which is an output device?", o:["Mouse","Scanner","Monitor","Keyboard"], a:2},
+{q:"Full form of RAM?", o:["Random Access Memory","Read Access Memory","Run Access Memory","Real Access Memory"], a:0},
+{q:"Full form of ROM?", o:["Read Only Memory","Random Only Memory","Read Open Memory","Run Only Memory"], a:0},
+{q:"Which is system software?", o:["MS Word","Windows","Excel","PowerPoint"], a:1},
+{q:"Which is application software?", o:["Linux","Windows","MS Excel","Android"], a:2},
+{q:"Which device is used to scan documents?", o:["Printer","Scanner","Plotter","Speaker"], a:1},
+{q:"Which device is used to print documents?", o:["Monitor","Printer","Scanner","Mouse"], a:1},
+{q:"Which is not hardware?", o:["Keyboard","Mouse","Windows","Monitor"], a:2},
+
+{q:"Full form of WWW?", o:["World Web Wide","World Wide Web","Wide World Web","Web World Wide"], a:1},
+{q:"Which is a web browser?", o:["Windows","Linux","Chrome","Android"], a:2},
+{q:"Which is a search engine?", o:["Chrome","Firefox","Google","Yahoo Mail"], a:2},
+{q:"Which protocol is used for email?", o:["HTTP","FTP","SMTP","TCP"], a:2},
+{q:"Which is an email service?", o:["Facebook","Twitter","Gmail","Instagram"], a:2},
+{q:"Which key is used to refresh a web page?", o:["F1","F5","F2","F12"], a:1},
+{q:"What is URL?", o:["Uniform Resource Locator","Universal Record Link","Uniform Record Link","Universal Resource Link"], a:0},
+{q:"Which is social media?", o:["Google","Facebook","Gmail","Chrome"], a:1},
+{q:"Which device connects internet?", o:["Modem","Scanner","Printer","Plotter"], a:0},
+{q:"Which network covers small area?", o:["LAN","MAN","WAN","PAN"], a:0},
+
+{q:"Which is word processing software?", o:["MS Word","MS Excel","MS PowerPoint","Paint"], a:0},
+{q:"Which software is used for calculations?", o:["Word","Paint","Excel","Notepad"], a:2},
+{q:"Which software is used for presentation?", o:["Word","Excel","PowerPoint","Access"], a:2},
+{q:"Which file extension is of Word?", o:[".xls",".ppt",".doc",".jpg"], a:2},
+{q:"Which file extension is of Excel?", o:[".doc",".ppt",".xls",".pdf"], a:2},
+{q:"What is booting?", o:["Installing OS","Starting computer","Formatting disk","Shutting down"], a:1},
+{q:"Which memory is permanent?", o:["RAM","Cache","ROM","Register"], a:2},
+{q:"Which is fastest memory?", o:["Hard Disk","Cache","RAM","ROM"], a:1},
+{q:"What is BIOS?", o:["Hardware","Firmware","Software","OS"], a:1},
+{q:"Which is primary memory?", o:["Hard Disk","Pen Drive","RAM","DVD"], a:2},
+
+{q:"What is spreadsheet?", o:["Drawing sheet","Calculation sheet","Text document","Image file"], a:1},
+{q:"Excel row is identified by?", o:["Numbers","Letters","Symbols","Colors"], a:0},
+{q:"Excel column is identified by?", o:["Numbers","Letters","Symbols","Colors"], a:1},
+{q:"Cell is intersection of?", o:["Row & File","Row & Column","Column & File","Sheet & Row"], a:1},
+{q:"Formula always starts with?", o:["#","@","=","+"], a:2},
+
+{q:"What is PowerPoint slide?", o:["Page","Sheet","Document","Presentation"], a:0},
+{q:"Which view shows slide thumbnails?", o:["Normal","Slide Sorter","Reading","Notes"], a:1},
+{q:"Animation is used for?", o:["Formatting","Movement","Saving","Printing"], a:1},
+{q:"Transition applies to?", o:["Text","Images","Slides","Tables"], a:2},
+{q:"Slide show shortcut?", o:["F2","F5","F7","F12"], a:1},
+
+{q:"Which is image format?", o:[".doc",".xls",".jpg",".ppt"], a:2},
+{q:"Which is video format?", o:[".mp3",".avi",".jpg",".doc"], a:1},
+{q:"Which is audio format?", o:[".mp3",".mp4",".jpg",".xls"], a:0},
+{q:"Which is compressed file?", o:[".zip",".doc",".xls",".jpg"], a:0},
+{q:"PDF stands for?", o:["Portable Document Format","Public Data File","Private Document File","Printable Data File"], a:0},
+
+{q:"What is firewall?", o:["Antivirus","Security system","Browser","OS"], a:1},
+{q:"Which attack steals data?", o:["Virus","Phishing","Firewall","Backup"], a:1},
+{q:"What is backup?", o:["Copy of data","Delete data","Move data","Hide data"], a:0},
+{q:"Which is strong password?", o:["12345","abcdef","Qw@9$k","password"], a:2},
+{q:"Two factor authentication uses?", o:["Only password","OTP + password","Only OTP","Only fingerprint"], a:1},
+
+{q:"Which device is touch input?", o:["Mouse","Keyboard","Touch screen","Scanner"], a:2},
+{q:"Which is wireless device?", o:["Keyboard","Bluetooth mouse","Printer","Scanner"], a:1},
+{q:"Bluetooth is used for?", o:["Internet","Short range transfer","Printing","Scanning"], a:1},
+{q:"WiFi is used for?", o:["Printing","Internet","Scanning","Backup"], a:1},
+{q:"Hotspot is used for?", o:["Charging","Sharing internet","Printing","Scanning"], a:1},
+
+{q:"What is e-learning?", o:["Online study","Online shopping","Online banking","Online chatting"], a:0},
+{q:"What is e-governance?", o:["Online games","Online shopping","Online government services","Online chatting"], a:2},
+{q:"What is digital signature?", o:["Scanned sign","Encrypted identity","Image file","PDF file"], a:1},
+{q:"What is Aadhaar OTP?", o:["Permanent password","One time password","Login pin","Security key"], a:1},
+{q:"What is DigiLocker?", o:["Cloud storage","Email","Browser","OS"], a:0}
+
+
+];
+
+let current = 0;
+let score = 0;
+let userAnswers = [];
+
+// Shuffle questions
+questions.sort(() => Math.random() - 0.5);
+
+function loadQuestion(){
+    const q = questions[current];
+    document.getElementById("question").innerText = `Q${current+1}. ${q.q}`;
+
+    let html = "";
+    q.o.forEach((opt,i)=>{
+        html += `<label>
+            <input type="radio" name="option" value="${i}"> ${opt}
+        </label>`;
+    });
+
+    document.getElementById("options").innerHTML = html;
+}
+
+function nextQuestion(){
+    let selected = document.querySelector('input[name="option"]:checked');
+    if(!selected){
+        alert("Please select an option!");
+        return;
+    }
+
+    let answer = parseInt(selected.value);
+    userAnswers.push(answer);
+
+    if(answer === questions[current].a){
+        score++;
+    }
+
+    current++;
+
+    if(current < questions.length){
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult(){
+    document.getElementById("quiz").style.display = "none";
+    const resultDiv = document.getElementById("resultPage");
+    resultDiv.style.display = "block";
+
+    let html = `<h2>Result Summary</h2>
+                <h3>Your Score: ${score} / ${questions.length}</h3>`;
+
+    questions.forEach((q,i)=>{
+        html += `<div class="review-box">
+            <p><b>Q${i+1}. ${q.q}</b></p>`;
+
+        q.o.forEach((opt,index)=>{
+            if(index === q.a){
+                html += `<p class="correct">✔ Correct: ${opt}</p>`;
+            }
+            if(index === userAnswers[i] && index !== q.a){
+                html += `<p class="wrong">❌ Your Answer: ${opt}</p>`;
+            }
+        });
+
+        html += `</div>`;
+    });
+
+    html += `<button onclick="location.reload()">Restart Test</button>`;
+
+    resultDiv.innerHTML = html;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
